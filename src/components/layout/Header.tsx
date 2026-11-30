@@ -17,6 +17,7 @@ const navLinks = [
   { href: "/rooms", label: "Rooms" },
   { href: "/facilities", label: "Facilities" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -118,7 +119,7 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-3 border-t border-primary/10 pt-4">
-            <WhatsAppLink size="lg" className="w-full" />
+            <WhatsAppLink size="lg" className="w-full" label="WhatsApp enquiry" />
             <Button
               href={`tel:${siteConfig.contact.phoneTel}`}
               variant="secondary"

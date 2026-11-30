@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FacilityHomePreview } from "@/components/facilities/FacilityHomePreview";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
+import { FacilitiesVaryNotice } from "@/components/layout/FacilitiesVaryNotice";
 
 export function FacilitiesSection() {
   return (
@@ -13,6 +14,7 @@ export function FacilitiesSection() {
         description="CCTV, biometric gate access, AC, appliances, drinking water, Wi‑Fi, and food — confirmed at Sara Girls PG. Tap any icon for full descriptions."
       />
       <FacilityHomePreview />
+      <FacilitiesVaryNotice className="mt-6 text-center" />
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Button href="/facilities" variant="primary">
           Explore All Facilities

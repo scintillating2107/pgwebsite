@@ -112,7 +112,12 @@ export function EnquiryForm() {
         <input id="website" autoComplete="off" {...register("website")} />
       </div>
 
-      <Field label="Full name" error={errors.fullName?.message} required>
+      <Field
+        label="Full name"
+        htmlFor="fullName"
+        error={errors.fullName?.message}
+        required
+      >
         <input
           id="fullName"
           className={inputClass}
@@ -121,7 +126,12 @@ export function EnquiryForm() {
         />
       </Field>
 
-      <Field label="Phone number" error={errors.phone?.message} required>
+      <Field
+        label="Phone number"
+        htmlFor="phone"
+        error={errors.phone?.message}
+        required
+      >
         <input
           id="phone"
           type="tel"
@@ -132,7 +142,12 @@ export function EnquiryForm() {
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Preferred branch" error={errors.branchSlug?.message} required>
+        <Field
+          label="Preferred branch"
+          htmlFor="branchSlug"
+          error={errors.branchSlug?.message}
+          required
+        >
           <select id="branchSlug" className={inputClass} {...register("branchSlug")}>
             {branches.map((b) => (
               <option key={b.id} value={b.slug}>
@@ -143,6 +158,7 @@ export function EnquiryForm() {
         </Field>
         <Field
           label="Room-sharing preference"
+          htmlFor="roomType"
           error={errors.roomType?.message}
           required
         >
@@ -157,7 +173,11 @@ export function EnquiryForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Expected move-in date" error={errors.moveInDate?.message}>
+        <Field
+          label="Expected move-in date"
+          htmlFor="moveInDate"
+          error={errors.moveInDate?.message}
+        >
           <input
             id="moveInDate"
             type="date"
@@ -165,7 +185,11 @@ export function EnquiryForm() {
             {...register("moveInDate")}
           />
         </Field>
-        <Field label="Approximate monthly budget" error={errors.budget?.message}>
+        <Field
+          label="Approximate monthly budget"
+          htmlFor="budget"
+          error={errors.budget?.message}
+        >
           <input
             id="budget"
             className={inputClass}
@@ -175,7 +199,11 @@ export function EnquiryForm() {
         </Field>
       </div>
 
-      <Field label="Additional message" error={errors.message?.message}>
+      <Field
+        label="Additional message"
+        htmlFor="message"
+        error={errors.message?.message}
+      >
         <textarea
           id="message"
           rows={4}
@@ -185,8 +213,9 @@ export function EnquiryForm() {
       </Field>
 
       <div>
-        <label className="flex gap-3 text-sm text-muted">
+        <label htmlFor="consent" className="flex gap-3 text-sm text-muted">
           <input
+            id="consent"
             type="checkbox"
             className="mt-1 h-4 w-4 rounded border-primary/30 text-primary focus:ring-primary"
             {...register("consent")}
@@ -223,18 +252,23 @@ export function EnquiryForm() {
 
 function Field({
   label,
+  htmlFor,
   error,
   required,
   children,
 }: {
   label: string;
+  htmlFor: string;
   error?: string;
   required?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-charcoal">
+      <label
+        htmlFor={htmlFor}
+        className="mb-1.5 block text-sm font-medium text-charcoal"
+      >
         {label}
         {required ? <span className="text-accent"> *</span> : null}
       </label>

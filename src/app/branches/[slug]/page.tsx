@@ -6,6 +6,8 @@ import {
 } from "@/data/branches";
 import { BranchDetail } from "@/components/branches/BranchDetail";
 import { formatAddress } from "@/lib/utils";
+import { baseUrl } from "@/lib/metadata";
+import { siteConfig } from "@/config/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: branch.name,
     description: `${branch.shortDescription} Girls PG in Aliganj, Lucknow. Enquire for rooms and charges.`,
     path: `/branches/${slug}`,
+    noIndex: !branch.addressVerified,
   });
 }
 
@@ -33,24 +36,40 @@ export default async function BranchPage({ params }: PageProps) {
 
   const address = formatAddress(branch.address);
 
-  const branchJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    name: branch.name,
-    description: branch.description,
-    telephone: branch.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: branch.address.line1,
-      addressLocality: branch.address.locality,
-      addressRegion: branch.address.state,
-      postalCode: branch.address.pincode,
-      addressCountry: "IN",
-    },
-    ...(branch.addressVerified
-      ? {}
-      : { disambiguatingDescription: "Address pending owner verification." }),
-  };
+  const branchJsonLd = branch.addressVerified
+    ? {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        name: branch.name,
+        description: branch.description,
+        url: `${baseUrl}/branches/${slug}`,
+        telephone: branch.phone,
+        parentOrganization: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          url: baseUrl,
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: branch.address.line1,
+          addressLocality: branch.address.locality,
+          addressRegion: branch.address.state,
+          postalCode: branch.address.pincode,
+          addressCountry: "IN",
+        },
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: branch.name,
+        description: branch.description,
+        url: `${baseUrl}/branches/${slug}`,
+        isPartOf: {
+          "@type": "WebSite",
+          name: siteConfig.name,
+          url: baseUrl,
+        },
+      };
 
   return (
     <>

@@ -23,6 +23,13 @@ export function createPageMetadata({
     ? title
     : `${title} | ${siteConfig.name}`;
 
+  const ogImage = {
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: siteConfig.name,
+  };
+
   return {
     title: pageTitle,
     description,
@@ -34,11 +41,13 @@ export function createPageMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type: "website",
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
+      images: [ogImage.url],
     },
     robots: noIndex ? { index: false, follow: false } : undefined,
   };

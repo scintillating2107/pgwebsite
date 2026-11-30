@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { FacilityGrid } from "@/components/facilities/FacilityGrid";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
+import { FacilitiesVaryNotice } from "@/components/layout/FacilitiesVaryNotice";
 
 export const metadata = createPageMetadata({
   title: "Facilities",
@@ -23,6 +24,7 @@ export default function FacilitiesPage() {
         ]}
       />
       <Section>
+        <FacilitiesVaryNotice className="mb-8" />
         <FacilityGrid />
         <div className="mt-12 flex flex-col items-center gap-3 border-t border-primary/10 pt-10 text-center">
           <p className="max-w-md text-sm text-muted">

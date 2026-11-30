@@ -11,7 +11,11 @@ export function MobileEnquiryBar() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-primary/15 bg-white/95 p-3 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-md pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="mx-auto flex max-w-lg gap-2">
-        <WhatsAppLink size="sm" className="flex-1" label="WhatsApp" />
+        <WhatsAppLink
+          size="sm"
+          className="flex-1"
+          label="WhatsApp enquiry"
+        />
         <Button
           href={`tel:${siteConfig.contact.phoneTel}`}
           variant="secondary"

@@ -7,6 +7,7 @@ import { formatAddress } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import { branches } from "@/data/branches";
+import { GoogleMapsEmbed } from "@/components/maps/GoogleMapsEmbed";
 
 export function LocationSection() {
   const verified = branches.find((b) => b.addressVerified) ?? branches[0];
@@ -15,7 +16,7 @@ export function LocationSection() {
   return (
     <Section className="!pb-16">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
-        <div>
+        <div className="space-y-6">
           <SectionHeading
             eyebrow="Location"
             title="Aliganj, Lucknow"
@@ -48,6 +49,10 @@ export function LocationSection() {
               View all four locations
             </Link>
           </p>
+          <GoogleMapsEmbed
+            query={address}
+            title={`Map for ${verified.name}`}
+          />
         </div>
         <div className="rounded-2xl bg-primary p-6 text-white sm:p-8">
           <h3 className="font-display text-xl">Parents & students welcome</h3>

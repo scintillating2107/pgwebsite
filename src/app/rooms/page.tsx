@@ -43,7 +43,7 @@ export default function RoomsPage() {
           ))}
         </p>
         <div className="mt-8 flex justify-center">
-          <WhatsAppLink size="lg" />
+          <WhatsAppLink size="lg" label="Ask about rooms on WhatsApp" />
         </div>
       </Section>
     </>

@@ -46,7 +46,14 @@ export function BranchCard({ branch }: { branch: Branch }) {
           >
             View Branch Details
           </Button>
-          <Button href={waUrl} external variant="whatsapp" size="sm" className="flex-1">
+          <Button
+            href={waUrl}
+            external
+            variant="whatsapp"
+            size="sm"
+            className="flex-1"
+            aria-label={`WhatsApp enquiry for ${branch.name}`}
+          >
             WhatsApp
           </Button>
         </div>

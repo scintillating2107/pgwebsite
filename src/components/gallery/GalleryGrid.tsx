@@ -77,6 +77,7 @@ function GalleryImageGrid({
           type="button"
           className="mb-4 block w-full break-inside-avoid overflow-hidden rounded-xl focus-visible:ring-2 focus-visible:ring-primary"
           onClick={() => onSelect(i)}
+          aria-label={`View larger image: ${img.alt}`}
         >
           <Image
             src={img.src}

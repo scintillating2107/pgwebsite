@@ -12,14 +12,18 @@ export function FaqList({ items }: { items: FAQ[] }) {
     <div className="divide-y divide-primary/10 rounded-2xl border border-primary/10 bg-white">
       {items.map((faq) => {
         const open = openId === faq.id;
+        const panelId = `faq-panel-${faq.id}`;
+        const buttonId = `faq-button-${faq.id}`;
         return (
           <div key={faq.id}>
             <h3>
               <button
+                id={buttonId}
                 type="button"
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-medium text-charcoal hover:bg-cream/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                 onClick={() => setOpenId(open ? null : faq.id)}
                 aria-expanded={open}
+                aria-controls={panelId}
               >
                 {faq.question}
                 <ChevronDown
@@ -32,6 +36,10 @@ export function FaqList({ items }: { items: FAQ[] }) {
               </button>
             </h3>
             <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!open}
               className={cn(
                 "grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none",
                 open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"

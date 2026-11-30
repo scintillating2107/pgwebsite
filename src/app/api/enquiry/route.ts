@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { siteConfig } from "@/config/site";
+import { rateLimit } from "@/lib/rate-limit";
+
+function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const ip = forwarded?.split(",")[0]?.trim() ?? "unknown";
+  return ip;
+}
 
 const schema = z.object({
   fullName: z.string().min(2),
@@ -15,6 +22,13 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!rateLimit(`enquiry:${clientKey(request)}`, 12, 60_000)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again in a minute." },
+      { status: 429 }
+    );
+  }
+
   if (!siteConfig.features.enquiryBackendEnabled) {
     return NextResponse.json(
       {

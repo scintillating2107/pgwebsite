@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { createPageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -8,6 +9,7 @@ import { branches } from "@/data/branches";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { GoogleMapsEmbed } from "@/components/maps/GoogleMapsEmbed";
 
 export const metadata = createPageMetadata({
   title: "Contact Us",
@@ -64,6 +66,12 @@ export default function ContactPage() {
             <Button href="/enquiry" variant="accent" className="w-full">
               Submit enquiry form
             </Button>
+            <div className="mt-6">
+              <GoogleMapsEmbed
+                query={mainAddress}
+                title="Map — Sara Girls PG Branch 1"
+              />
+            </div>
           </div>
           <div>
             <h2 className="font-display text-xl text-charcoal">All branches</h2>
@@ -76,12 +84,12 @@ export default function ContactPage() {
                   key={b.id}
                   className="rounded-xl border border-primary/10 bg-white p-4 transition-shadow hover:shadow-md"
                 >
-                  <a
+                  <Link
                     href={`/branches/${b.slug}`}
                     className="font-medium text-primary hover:underline"
                   >
                     {b.name}
-                  </a>
+                  </Link>
                   <p className="mt-1 text-sm text-muted">
                     {formatAddress(b.address)}
                   </p>

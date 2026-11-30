@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { branches } from "@/data/branches";
 import { Button } from "@/components/ui/Button";
+import { StockImageryNotice } from "@/components/layout/StockImageryNotice";
 
 import { demoImages } from "@/data/images";
 
@@ -23,6 +24,7 @@ export function GalleryPreview() {
         title="Life at Sara Girls PG"
         description="A peek into rooms, common spaces, and dining areas. Tap to enlarge — swap in your real photos anytime."
       />
+      <StockImageryNotice className="mb-6" />
       <GalleryGrid images={previewImages} />
       <div className="mt-8 text-center">
         <Button href="/gallery" variant="secondary">

@@ -17,6 +17,8 @@ import { Button } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import { branchEnquiryMessage } from "@/lib/whatsapp";
 import { siteConfig } from "@/config/site";
+import { StockImageryNotice } from "@/components/layout/StockImageryNotice";
+import { FacilitiesVaryNotice } from "@/components/layout/FacilitiesVaryNotice";
 
 export function BranchDetail({ branch }: { branch: Branch }) {
   const address = formatAddress(branch.address);
@@ -88,6 +90,7 @@ export function BranchDetail({ branch }: { branch: Branch }) {
               phone={branch.whatsappNumber}
               className="mt-4 w-full"
               size="md"
+              label={`WhatsApp — ${branch.name}`}
             />
             <Button
               href={branch.location.googleMapsUrl}
@@ -116,13 +119,12 @@ export function BranchDetail({ branch }: { branch: Branch }) {
       <Section>
         <h2 className="mb-6 font-display text-2xl text-charcoal">Facilities</h2>
         <FacilityGrid compact />
-        <p className="mt-6 text-sm text-muted">
-          Meal, Wi‑Fi, and AC specifics for this branch are confirmed when you enquire.
-        </p>
+        <FacilitiesVaryNotice className="mt-6" />
       </Section>
 
       <Section cream>
         <h2 className="mb-6 font-display text-2xl text-charcoal">Gallery</h2>
+        <StockImageryNotice className="mb-6" />
         <GalleryGrid images={branch.photos} />
       </Section>
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { baseUrl } from "@/lib/metadata";
-import { getAllBranchSlugs } from "@/data/branches";
+import { branches } from "@/data/branches";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -26,11 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.8,
     })),
-    ...getAllBranchSlugs().map((slug) => ({
-      url: `${baseUrl}/branches/${slug}`,
-      lastModified,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-    })),
+    ...branches
+      .filter((b) => b.addressVerified)
+      .map((b) => ({
+        url: `${baseUrl}/branches/${b.slug}`,
+        lastModified,
+        changeFrequency: "weekly" as const,
+        priority: 0.85,
+      })),
   ];
 }

@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { branches } from "@/data/branches";
 import { Button } from "@/components/ui/Button";
+import { StockImageryNotice } from "@/components/layout/StockImageryNotice";
 
 export const metadata = createPageMetadata({
   title: "Gallery",
@@ -31,6 +32,7 @@ export default function GalleryPage() {
         ]}
       />
       <Section>
+        <StockImageryNotice className="mb-8" />
         <GalleryGrid images={galleryImages} />
         <p className="mt-10 text-center text-sm text-muted">
           Planning a visit? Message us to book a walkthrough at your preferred branch.
