@@ -8,12 +8,13 @@ import { formatAddress } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const quickLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/branches", label: "Our Branches" },
+  { href: "/about", label: "About" },
+  { href: "/branches", label: "Branches" },
   { href: "/rooms", label: "Rooms" },
   { href: "/facilities", label: "Facilities" },
   { href: "/gallery", label: "Gallery" },
   { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
   { href: "/enquiry", label: "Enquiry" },
 ];
 

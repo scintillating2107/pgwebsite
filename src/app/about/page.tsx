@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import { demoImages } from "@/data/images";
+import { StockImageryNotice } from "@/components/layout/StockImageryNotice";
 
 export const metadata = createPageMetadata({
   title: "About Us",
@@ -49,14 +50,17 @@ export default function AboutPage() {
               <WhatsAppLink variant="secondary" label="Enquire on WhatsApp" />
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg ring-1 ring-primary/10">
-            <Image
-              src={demoImages.about}
-              alt="Placeholder — replace with Sara Girls PG interior"
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+          <div className="space-y-3">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg ring-1 ring-primary/10">
+              <Image
+                src={demoImages.about}
+                alt="Placeholder — replace with Sara Girls PG interior"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+            <StockImageryNotice />
           </div>
         </div>
       </Section>

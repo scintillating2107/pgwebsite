@@ -7,14 +7,27 @@ import { StockImageryNotice } from "@/components/layout/StockImageryNotice";
 
 import { demoImages } from "@/data/images";
 
-const previewImages = [
-  ...branches.flatMap((b) => b.photos).slice(0, 4),
-  ...demoImages.gallery.slice(0, 5).map((src, i) => ({
-    src,
-    alt: `Demo — lifestyle at Sara Girls PG ${i + 1}`,
-    category: "lifestyle",
-  })),
-];
+const previewImages = dedupeGalleryImages(
+  [
+    ...branches.flatMap((b) => b.photos).slice(0, 4),
+    ...demoImages.gallery.slice(0, 6).map((src, i) => ({
+      src,
+      alt: `Demo — lifestyle at Sara Girls PG ${i + 1}`,
+      category: "lifestyle",
+    })),
+  ].slice(0, 9)
+);
+
+function dedupeGalleryImages(
+  images: { src: string; alt: string; category?: string }[]
+) {
+  const seen = new Set<string>();
+  return images.filter((img) => {
+    if (seen.has(img.src)) return false;
+    seen.add(img.src);
+    return true;
+  });
+}
 
 export function GalleryPreview() {
   return (

@@ -24,6 +24,10 @@ export default function BranchesPage() {
         ]}
       />
       <Section cream>
+        <p className="mb-6 text-sm text-muted" role="note">
+          Branch 1 has a verified street address on this site. Other branch
+          addresses are shared on enquiry until published here.
+        </p>
         <div className="grid gap-6 md:grid-cols-2">
           {branches.map((branch) => (
             <BranchCard key={branch.id} branch={branch} />

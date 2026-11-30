@@ -21,7 +21,7 @@ export function PageHeader({
       )}
     >
       <Container className="py-8 sm:py-10">
-        <Breadcrumbs items={breadcrumbs} />
+        <Breadcrumbs items={breadcrumbs} className="mb-4 text-sm text-muted" />
         <h1 className="mt-4 font-display text-3xl text-charcoal sm:text-4xl">
           {title}
         </h1>

@@ -16,19 +16,20 @@ export function FinalCta() {
           more about rooms, facilities, pricing, and availability.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-      <Button href="/branches" variant="accent" size="lg">
-        Explore Branches
-      </Button>
-      <WhatsAppLink size="lg" label="Enquire on WhatsApp" />
-      <Button
-        href={`tel:${siteConfig.contact.phoneTel}`}
-        variant="secondary"
-        size="lg"
-        className="!border-white/40 !bg-white/10 !text-white hover:!bg-white/20"
-      >
-        <Phone className="h-4 w-4" aria-hidden />
-        Call Now
-      </Button>
+          <Button href="/branches" variant="accent" size="lg">
+            Explore Branches
+          </Button>
+          <WhatsAppLink size="lg" label="Enquire on WhatsApp" />
+          <Button
+            href={`tel:${siteConfig.contact.phoneTel}`}
+            variant="secondary"
+            size="lg"
+            className="!border-white/40 !bg-white/10 !text-white hover:!bg-white/20"
+            aria-label={`Call Sara Girls PG at ${siteConfig.contact.phone}`}
+          >
+            <Phone className="h-4 w-4" aria-hidden />
+            Call Now
+          </Button>
         </div>
       </Container>
     </section>

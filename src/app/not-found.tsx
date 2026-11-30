@@ -1,9 +1,17 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
+import { createPageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
+
+export const metadata = createPageMetadata({
+  title: "Page not found",
+  description: "The page you requested could not be found on Sara Girls PG.",
+  path: "/404",
+  noIndex: true,
+});
 
 export default function NotFound() {
   return (
@@ -29,7 +37,7 @@ export default function NotFound() {
             </Button>
           </div>
           <div className="mt-8 flex justify-center">
-            <WhatsAppLink size="md" />
+            <WhatsAppLink size="md" label="Message on WhatsApp" />
           </div>
           <p className="mt-6">
             <Link

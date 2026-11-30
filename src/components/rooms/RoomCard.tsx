@@ -12,6 +12,9 @@ export function RoomCard({
   branchName?: string;
 }) {
   const waUrl = buildWhatsAppUrl(roomEnquiryMessage(room.title, branchName));
+  const waLabel = branchName
+    ? `WhatsApp enquiry — ${room.title} at ${branchName}`
+    : `WhatsApp enquiry — ${room.title}`;
 
   return (
     <article className="card-lift flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm">
@@ -37,7 +40,14 @@ export function RoomCard({
           <Button href="/enquiry" variant="secondary" size="sm" className="flex-1">
             Enquire
           </Button>
-          <Button href={waUrl} external variant="whatsapp" size="sm" className="flex-1">
+          <Button
+            href={waUrl}
+            external
+            variant="whatsapp"
+            size="sm"
+            className="flex-1"
+            aria-label={waLabel}
+          >
             WhatsApp
           </Button>
         </div>

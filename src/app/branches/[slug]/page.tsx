@@ -5,7 +5,7 @@ import {
   getBranchBySlug,
 } from "@/data/branches";
 import { BranchDetail } from "@/components/branches/BranchDetail";
-import { formatAddress } from "@/lib/utils";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { baseUrl } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 
@@ -33,8 +33,6 @@ export default async function BranchPage({ params }: PageProps) {
   const { slug } = await params;
   const branch = getBranchBySlug(slug);
   if (!branch) notFound();
-
-  const address = formatAddress(branch.address);
 
   const branchJsonLd = branch.addressVerified
     ? {
@@ -73,12 +71,8 @@ export default async function BranchPage({ params }: PageProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(branchJsonLd) }}
-      />
+      <JsonLd data={branchJsonLd} />
       <BranchDetail branch={branch} />
-      <span className="sr-only">{address}</span>
     </>
   );
 }

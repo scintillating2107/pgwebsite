@@ -6,6 +6,7 @@ import { RoomCard } from "@/components/rooms/RoomCard";
 import { roomTypes } from "@/data/rooms";
 import { branches } from "@/data/branches";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
+import { StockImageryNotice } from "@/components/layout/StockImageryNotice";
 
 export const metadata = createPageMetadata({
   title: "Rooms & Accommodation",
@@ -26,6 +27,7 @@ export default function RoomsPage() {
         ]}
       />
       <Section cream>
+        <StockImageryNotice className="mb-8" />
         <div className="grid gap-6 md:grid-cols-3">
           {roomTypes.map((room) => (
             <RoomCard key={room.id} room={room} />

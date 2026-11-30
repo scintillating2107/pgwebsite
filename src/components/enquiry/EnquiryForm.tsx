@@ -16,7 +16,11 @@ const schema = z.object({
   phone: z
     .string()
     .min(10, "Enter a valid phone number")
-    .regex(/^[\d\s+()-]+$/, "Invalid phone format"),
+    .max(16, "Enter a valid phone number")
+    .regex(/^[\d\s+()-]+$/, "Invalid phone format")
+    .refine((v) => v.replace(/\D/g, "").length >= 10, {
+      message: "Enter at least 10 digits",
+    }),
   branchSlug: z.string().min(1, "Select a branch"),
   roomType: z.string().min(1, "Select a room type"),
   moveInDate: z.string().optional(),

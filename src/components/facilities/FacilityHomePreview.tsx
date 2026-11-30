@@ -11,7 +11,7 @@ export function FacilityHomePreview() {
           <li key={f.id}>
             <Link
               href="/facilities"
-              className="group flex h-full flex-col items-center rounded-2xl border border-transparent bg-cream/60 px-3 py-4 text-center transition-colors hover:border-primary/15 hover:bg-cream"
+              className="group flex h-full flex-col items-center rounded-2xl border border-transparent bg-cream/60 px-3 py-4 text-center transition-colors hover:border-primary/15 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                 <FacilityIcon icon={f.icon} className="h-5 w-5" />

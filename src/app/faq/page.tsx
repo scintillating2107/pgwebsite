@@ -31,7 +31,7 @@ export default function FaqPage() {
             WhatsApp is the fastest way to get answers tailored to your branch and room type.
           </p>
           <div className="mt-5 flex justify-center">
-            <WhatsAppLink size="lg" />
+            <WhatsAppLink size="lg" label="Ask on WhatsApp" />
           </div>
         </div>
       </Section>
