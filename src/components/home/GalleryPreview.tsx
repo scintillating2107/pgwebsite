@@ -1,0 +1,34 @@
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { branches } from "@/data/branches";
+import { Button } from "@/components/ui/Button";
+
+import { demoImages } from "@/data/images";
+
+const previewImages = [
+  ...branches.flatMap((b) => b.photos).slice(0, 4),
+  ...demoImages.gallery.slice(0, 5).map((src, i) => ({
+    src,
+    alt: `Demo — lifestyle at Sara Girls PG ${i + 1}`,
+    category: "lifestyle",
+  })),
+];
+
+export function GalleryPreview() {
+  return (
+    <Section>
+      <SectionHeading
+        eyebrow="Gallery"
+        title="Life at Sara Girls PG"
+        description="A peek into rooms, common spaces, and dining areas. Tap to enlarge — swap in your real photos anytime."
+      />
+      <GalleryGrid images={previewImages} />
+      <div className="mt-8 text-center">
+        <Button href="/gallery" variant="secondary">
+          View full gallery
+        </Button>
+      </div>
+    </Section>
+  );
+}
